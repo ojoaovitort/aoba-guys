@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convite Importante</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f3e5ab; /* Cor de café com leite */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #6f4e37;
+        }
+
+        .buttons {
+            margin-top: 30px;
+            position: relative;
+            height: 60px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        #btn-sim {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        #btn-nao {
+            background-color: #f44336;
+            color: white;
+            position: absolute;
+            left: 55%; /* Começa perto do sim */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>☕ Cafezinho da tarde hoje, galera?</h1>
+        
+        <div class="buttons">
+            <button id="btn-sim" onclick="aceitou()">SIM!</button>
+            <button id="btn-nao" onmouseover="foge()">NÃO</button>
+        </div>
+    </div>
+
+    <script>
+        function foge() {
+            const btnNao = document.getElementById('btn-nao');
+            
+            // Gera posições aleatórias para o botão fugir
+            // Mantendo dentro de uma área razoável da tela
+            const x = Math.random() * (window.innerWidth - btnNao.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btnNao.offsetHeight);
+
+            // Aplica a nova posição (muda para fixed para mover pela tela toda)
+            btnNao.style.position = 'fixed';
+            btnNao.style.left = x + 'px';
+            btnNao.style.top = y + 'px';
+        }
+
+        function aceitou() {
+            alert("Excelente escolha! Já estou pegando a xícara. ☕🚀");
+        }
+    </script>
+
+</body>
+</html>
